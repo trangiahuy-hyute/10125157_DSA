@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Bai5
+namespace Buoi05_SapXep
 {
     class Program
     {
