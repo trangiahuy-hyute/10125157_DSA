@@ -1,6 +1,6 @@
 using System;
 
-namespace Chuong06_TimKiem
+namespace Buoi06_TimKiem
 {
     class Node
     {
