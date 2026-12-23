@@ -1,6 +1,6 @@
 using System;
 
-namespace Buoi04_CayNhiPhan
+namespace Chuong06_TimKiem
 {
     class Node
     {
@@ -34,72 +34,13 @@ namespace Buoi04_CayNhiPhan
 
             Node p = new Node(x);
 
-            Console.WriteLine("Nhap cay con trai cua " + x);
+            Console.WriteLine("Nhap cay con trai cua nut " + x);
             p.Left = TaoCay();
 
-            Console.WriteLine("Nhap cay con phai cua " + x);
+            Console.WriteLine("Nhap cay con phai cua nut " + x);
             p.Right = TaoCay();
 
             return p;
-        }
-
-        // Ham 1: Dem so nut tren cay
-        static int DemNut(Node p)
-        {
-            if (p == null)
-                return 0;
-
-            return 1 + DemNut(p.Left) + DemNut(p.Right);
-        }
-
-        // Ham 2: Tinh tong gia tri cac nut
-        static int TongGiaTri(Node p)
-        {
-            if (p == null)
-                return 0;
-
-            return p.Data + TongGiaTri(p.Left)
-                         + TongGiaTri(p.Right);
-        }
-
-        // Ham 3: Hien thi gia tri cac nut
-        static void HienThi(Node p)
-        {
-            if (p == null)
-                return;
-
-            Console.Write(p.Data + " ");
-
-            HienThi(p.Left);
-            HienThi(p.Right);
-        }
-
-        // Ham 4: Hien thi cac nut co gia tri chan
-        static void HienThiSoChan(Node p)
-        {
-            if (p == null)
-                return;
-
-            if (p.Data % 2 == 0)
-                Console.Write(p.Data + " ");
-
-            HienThiSoChan(p.Left);
-            HienThiSoChan(p.Right);
-        }
-
-        // Ham 5: Dem cac nut co gia tri chan
-        static int DemSoChan(Node p)
-        {
-            if (p == null)
-                return 0;
-
-            int dem = 0;
-
-            if (p.Data % 2 == 0)
-                dem = 1;
-
-            return dem + DemSoChan(p.Left)
-                       + DemSoChan(p.Right);
         }
 
         // Ham tim nut co gia tri x
@@ -119,7 +60,66 @@ namespace Buoi04_CayNhiPhan
             return TimNut(p.Right, x);
         }
 
-        // Ham 6: Dem so con cua mot nut
+        // Bai 1: Dem so nut tren cay nhi phan
+        static int DemNut(Node p)
+        {
+            if (p == null)
+                return 0;
+
+            return 1 + DemNut(p.Left) + DemNut(p.Right);
+        }
+
+        // Bai 2: Tinh tong gia tri cac nut
+        static int TongGiaTri(Node p)
+        {
+            if (p == null)
+                return 0;
+
+            return p.Data + TongGiaTri(p.Left)
+                         + TongGiaTri(p.Right);
+        }
+
+        // Bai 3: Hien thi gia tri cac nut
+        static void HienThi(Node p)
+        {
+            if (p == null)
+                return;
+
+            Console.Write(p.Data + " ");
+
+            HienThi(p.Left);
+            HienThi(p.Right);
+        }
+
+        // Bai 4: Hien thi cac nut co gia tri chan
+        static void HienThiSoChan(Node p)
+        {
+            if (p == null)
+                return;
+
+            if (p.Data % 2 == 0)
+                Console.Write(p.Data + " ");
+
+            HienThiSoChan(p.Left);
+            HienThiSoChan(p.Right);
+        }
+
+        // Bai 5: Dem cac nut co gia tri chan
+        static int DemSoChan(Node p)
+        {
+            if (p == null)
+                return 0;
+
+            int dem = 0;
+
+            if (p.Data % 2 == 0)
+                dem = 1;
+
+            return dem + DemSoChan(p.Left)
+                       + DemSoChan(p.Right);
+        }
+
+        // Bai 6: Dem so con cua mot nut
         static int DemSoCon(Node p, int x)
         {
             Node kq = TimNut(p, x);
@@ -138,16 +138,10 @@ namespace Buoi04_CayNhiPhan
             return dem;
         }
 
-        // Ham 7: Hien thi cac nut tren cay con trai
+        // Bai 7: Hien thi cac nut tren cay con trai
         static void HienThiCayConTrai(Node p)
         {
-            if (p == null)
-            {
-                Console.WriteLine("Khong co cay con trai!");
-                return;
-            }
-
-            if (p.Left == null)
+            if (p == null || p.Left == null)
             {
                 Console.WriteLine("Khong co cay con trai!");
                 return;
@@ -157,7 +151,7 @@ namespace Buoi04_CayNhiPhan
             Console.WriteLine();
         }
 
-        // Ham 8: Duyet cay theo thu tu truoc
+        // Bai 8: Duyet cay theo thu tu truoc (NLR)
         static void DuyetTruoc(Node p)
         {
             if (p == null)
@@ -169,7 +163,7 @@ namespace Buoi04_CayNhiPhan
             DuyetTruoc(p.Right);
         }
 
-        // Duyet cay theo thu tu giua
+        // Duyet cay theo thu tu giua (LNR)
         static void DuyetGiua(Node p)
         {
             if (p == null)
@@ -182,7 +176,7 @@ namespace Buoi04_CayNhiPhan
             DuyetGiua(p.Right);
         }
 
-        // Duyet cay theo thu tu sau
+        // Duyet cay theo thu tu sau (LRN)
         static void DuyetSau(Node p)
         {
             if (p == null)
@@ -194,6 +188,7 @@ namespace Buoi04_CayNhiPhan
             Console.Write(p.Data + " ");
         }
 
+        // Chuong trinh chinh
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -206,14 +201,14 @@ namespace Buoi04_CayNhiPhan
 
             do
             {
-                Console.WriteLine("\n===== MENU CAY NHI PHAN =====");
+                Console.WriteLine("\n===== MENU CHUONG 6 =====");
                 Console.WriteLine("1. Dem so nut tren cay");
                 Console.WriteLine("2. Tinh tong gia tri cac nut");
                 Console.WriteLine("3. Hien thi gia tri cac nut");
                 Console.WriteLine("4. Hien thi cac nut co gia tri chan");
                 Console.WriteLine("5. Dem cac nut co gia tri chan");
                 Console.WriteLine("6. Dem so con cua mot nut");
-                Console.WriteLine("7. Hien thi cay con trai");
+                Console.WriteLine("7. Hien thi cac nut tren cay con trai");
                 Console.WriteLine("8. Duyet cay theo cac thu tu");
                 Console.WriteLine("0. Thoat");
 
