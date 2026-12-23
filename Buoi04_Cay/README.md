@@ -1,4 +1,4 @@
-# Buổi 03 – Cây - Ngăn xếp
+# Buổi 04 – Cây
 
 - **Họ tên:** Trần Gia Huy
 - **MSV:** 10125157
@@ -12,7 +12,7 @@
 
 ## 2. Cách chạy
 Sử dụng lệnh:
-dotnet run --project Buoi03_Stack_Queue
+dotnet run --project Buoi04_Cay
 
 ## 3. Kết quả chạy
 
