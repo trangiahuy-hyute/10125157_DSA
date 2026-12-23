@@ -1,6 +1,6 @@
 using System;
 
-namespace BaiTapTongHop
+namespace Buoi04_Cay
 {
     class Program
     {
