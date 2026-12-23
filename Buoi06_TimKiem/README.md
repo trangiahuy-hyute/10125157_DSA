@@ -1,3 +1,24 @@
+# Buổi 06 – TimKiem
+
+- **Họ tên:** Trần Gia Huy
+- **MSV:** 10125157
+- **Lớp:** 10125O.1
+
+## 1. Bài đã làm
+- Bài 1
+- Bài 2
+- Bài 3
+- Bài 4
+- Bài 5
+- Bài 6
+- Bài 7
+- Bài 8
+
+## 2. Cách chạy
+Sử dụng lệnh:
+dotnet run --project Buoi06_TimKiem
+
+## 3. Kết quả chạy
 
 ### Bài 1 – Đếm số nút trên cây nhị phân
 ```bash
